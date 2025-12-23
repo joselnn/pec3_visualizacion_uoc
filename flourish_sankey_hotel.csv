@@ -1,0 +1,25 @@
+hotel,source,target,value
+City Hotel,Contract,Con cancelaciones previas,901
+City Hotel,Contract,Sin cancelaciones previas,1387
+City Hotel,Group,Con cancelaciones previas,15
+City Hotel,Group,Sin cancelaciones previas,269
+City Hotel,Transient,Con cancelaciones previas,2669
+City Hotel,Transient,Sin cancelaciones previas,55807
+City Hotel,Transient-Party,Con cancelaciones previas,1717
+City Hotel,Transient-Party,Sin cancelaciones previas,15320
+Resort Hotel,Contract,Con cancelaciones previas,17
+Resort Hotel,Contract,Sin cancelaciones previas,1746
+Resort Hotel,Group,Con cancelaciones previas,4
+Resort Hotel,Group,Sin cancelaciones previas,255
+Resort Hotel,Transient,Con cancelaciones previas,843
+Resort Hotel,Transient,Sin cancelaciones previas,28815
+Resort Hotel,Transient-Party,Con cancelaciones previas,225
+Resort Hotel,Transient-Party,Sin cancelaciones previas,7401
+City Hotel,Con cancelaciones previas,Cancelada,4986
+City Hotel,Con cancelaciones previas,No cancelada,316
+City Hotel,Sin cancelaciones previas,Cancelada,27982
+City Hotel,Sin cancelaciones previas,No cancelada,44801
+Resort Hotel,Con cancelaciones previas,Cancelada,921
+Resort Hotel,Con cancelaciones previas,No cancelada,168
+Resort Hotel,Sin cancelaciones previas,Cancelada,10116
+Resort Hotel,Sin cancelaciones previas,No cancelada,28101

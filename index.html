@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis de Cancelaciones en el sector hotelero</title>
+
+    <!-- Para fórmulas con Latex -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        figure {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        figcaption {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .conclusion {
+            background: #f5f5f5;
+            padding: 15px;
+            border-left: 5px solid #333;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+<h1>Análisis de Cancelaciones en el sector hotelero
+</h1>
+<p>  En este estudio voy a realizar un análisis del perfil de los clientes que cancelan sus reservas, realizando una serie de cuestiones
+    sobre los datos que trataré de mostrar de forma gráfica.
+</p>
+<nav style="max-width: 900px; margin: 2rem auto; font-family: Arial, sans-serif;">
+  
+  <h2 style="margin-bottom: 1rem;">Índice</h2>
+
+  <ol style="line-height: 1.8;">
+    <li>
+      <a href="#bebes-cancelaciones" style="text-decoration: none; color: #333;">
+        ¿Cancelan más los clientes con bebés?
+      </a>
+    </li>
+    <li>
+      <a href="#tipo-cliente" style="text-decoration: none; color: #333;">
+        No es el bebé, ¿será el tipo de cliente?
+      </a>
+    </li>
+    <li>
+      <a href="#lead-time" style="text-decoration: none; color: #333;">
+        Reservar con más antelación… ¿aumenta la probabilidad de cancelar?
+      </a>
+    </li>
+    <li>
+      <a href="#otras-variables" style="text-decoration: none; color: #333;">
+        ¿Hay otras variables involucradas?
+      </a>
+    </li>
+    <li>
+      <a href="#cancelaciones-previas" style="text-decoration: none; color: #333;">
+        ¿Influyen las cancelaciones previas?
+      </a>
+    </li>
+    <li>
+      <a href="#conclusiones" style="text-decoration: none; color: #333; font-weight: bold;">
+        Conclusiones finales
+      </a>
+    </li>
+  </ol>
+
+</nav>
+<p style="color: #666; margin-top: -0.5rem;">
+  Un recorrido visual para entender los factores que influyen en la cancelación de reservas hoteleras.
+</p>
+
+
+<section id="bebes-cancelaciones">
+    <h2>1. ¿Cancelan más los clientes que viajan con bebés?</h2>
+
+    <p>
+    En este análisis se estudia si la <strong>tasa media de cancelación</strong> es mayor
+    en las reservas realizadas por clientes que viajan con bebés, en comparación
+    con aquellos que no lo hacen.
+    </p>
+
+
+    <h3>Planteamiento del contraste de hipótesis</h3>
+
+    <p>
+    La variable <code>is_canceled</code> es binaria (0 = no cancelada, 1 = cancelada), por lo que
+    su media representa directamente la probabilidad de cancelación.
+    </p>
+
+    <p>
+    Las hipótesis del contraste son:
+    </p>
+
+    <p>
+    \[
+    H_0: p_{\text{bebés}} \le p_{\text{sin bebés}}
+    \]
+    \[
+    H_1: p_{\text{bebés}} > p_{\text{sin bebés}}
+    \]
+    </p>
+
+    <p>
+    Se utiliza un <strong>test Z de diferencia de proporciones</strong>, adecuado para muestras
+    grandes.
+    </p>
+
+    <h3>Visualización</h3>
+
+    <figure>
+        <img src="babies_bar_plot.svg" alt="Tasa de cancelación con y sin bebés" width="800">
+        <figcaption>
+            Figura 1. Tasa media de cancelación según la presencia de bebés en la reserva.
+        </figcaption>
+    </figure>
+
+    <p>
+    Visualmente se observa que la tasa de cancelación, no solo no es mayor en el grupo de clientes
+    que viajan con bebés, si no que es muy inferior.
+    </p>
+
+
+    <h2>Estadístico de contraste</h2>
+
+    <p>
+    El estadístico utilizado es:
+    </p>
+
+    <p>
+    \[
+    Z = \frac{\hat{p}_1 - \hat{p}_2}
+    {\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}
+    \]
+    </p>
+
+    <p>
+    donde \( \hat{p} \) es la proporción combinada bajo la hipótesis nula.
+    </p>
+
+
+    <div class="conclusion">
+        <h2>Conclusión</h2>
+        <p>
+        El contraste estadístico muestra que no podemos rechazar la hipótesis nula, y 
+        que las tasas de cancelación en clientes que viajan con bebés no son superiores (\( p > 0.05 \)).
+        Lo que confirma estadísticamente lo observado en la gráfica.
+        </p>
+    </div>
+</section>
+
+<section id="tipo-cliente">
+
+    <h2>2. No es el bebé, ¿será el tipo de cliente?</h1>
+
+    <p>
+    Dado que en el paso anterior no se ha podido evidenciar una mayor tasa de cancelación en los clientes con bebés,
+    vamos a pasar a analizar si este efecto "bebé" puede variar según el tipo de cliente. Para ello, se han comparado gráficamente
+    las tasas de cancelación de clientes con bebé y sin bebé para cada grupo de clientes. El resultado puede observarse en la siguiente
+    figura:
+    </p>
+
+    <figure>
+        <img src="babies_customertypes_bar_plot.svg" alt="Tasa de cancelación con y sin bebés" width="800">
+        <figcaption>
+            Figura 2. Tasa media de cancelación según la presencia de bebés en la reserva y el tipo de cliente.
+        </figcaption>
+    </figure>
+
+    <div class="conclusion">
+        <h2>Conclusión</h2>
+        <p>
+            Al segmentar el análisis por tipo de cliente, se observa que la relación entre la presencia de bebés 
+            y la cancelación de reservas no es homogénea. En todos los segmentos analizados, los clientes que viajan 
+            con bebés presentan tasas de cancelación iguales o inferiores a las de aquellos que no lo hacen.
+            Esta diferencia es especialmente notable en el segmento Transient, donde las reservas sin bebés presentan 
+            una tasa de cancelación casi el doble que aquellas realizadas por clientes con bebés. Este resultado sugiere que, 
+            lejos de incrementar la incertidumbre, viajar con bebés está asociado a una mayor planificación y compromiso 
+            con la reserva.
+            En consecuencia, el tipo de cliente aparece como un factor mucho más determinante que la presencia de bebés 
+            a la hora de explicar las cancelaciones, lo que explica la ausencia de diferencias significativas en el análisis 
+            agregado.
+        </p>
+    </div>
+</section>
+
+<section id="lead-time">
+    <h2>3. Reservar con más antelación... ¿aumenta la probabilidad de cancelar?</h1>
+
+        <p>
+            Por el momento se ha visto que el tipo de cliente es lo que más influye en la tasa de cancelaciones. Vamos a 
+            pasar a analizar cómo influye la anticipación de la reserva en las cancelaciones observando la distribución de los
+            días de anticipación para las reservas canceladas y las no canceladas.
+        </p>
+
+    <figure>
+        <img src="kde_lead_time_plot.svg" alt="Tasa de cancelación con y sin bebés" width="800">
+        <figcaption>
+            Figura 3. Distribución del tiempo de anticipación en la reserva.
+        </figcaption>
+    </figure>
+
+        <p>
+            Se observa que las reservas canceladas tienden a realizarse con una mayor antelación, lo que sugiere que el tiempo 
+            entre la reserva y la llegada introduce un mayor grado de incertidumbre.
+        </p>
+        <p>
+
+            Pasemos a analizar en la siguiente figura cómo varía el ratio de cancelaciones según el lead time. 
+        </p>
+
+        
+    <figure>
+        <img src="lead_time_vs_cancelratio_plot.svg" alt="Tasa de cancelación con y sin bebés" width="800">
+        <figcaption>
+            Figura 4. Evolución del ratio de cancelación según el lead time.
+        </figcaption>
+    </figure>
+
+        <p>
+            El ratio de cancelación aumenta de forma clara a medida que crece el tiempo de anticipación de la reserva, 
+            lo que refuerza la idea de que una mayor planificación introduce mayor incertidumbre.
+        </p>
+</section>
+
+
+<section id="otras-variables">
+    <h2> 4. ¿Hay otras variables involucradas?</h2>
+
+    <p> Para este punto se ha elaborado un conjunto de gráficas con el objetivo de entender la influencia de otras variables
+        como el tiempo de estancia, el mes de llegada o el tipo de hotel.
+    </p>
+
+    <div class="flourish-embed" data-src="story/3520455">
+        <script src="https://public.flourish.studio/resources/embed.js">
+
+        </script>
+        <noscript>
+            <img src="https://public.flourish.studio/story/3520455/thumbnail" width="100%" alt="visualization" />
+        </noscript>
+    </div>
+
+
+    <div class="conclusion">
+        <h2>Conclusión</h2>
+        <p>
+            Los gráficos analizados muestran que el <strong>lead time es uno de los principales factores</strong> asociados 
+            a la cancelación, observándose un aumento progresivo del ratio conforme la reserva se realiza con mayor antelación, 
+            especialmente en clientes Transient y, en el caso de los clientes Contract, principalmente en los hoteles de ciudad.
+
+            En cuanto al tiempo de estancia, los resultados indican que su influencia varía según el tipo de hotel y el perfil 
+            del cliente. En los hoteles tipo resort, se aprecia una correlación positiva entre la duración de la estancia y el 
+            ratio de cancelación en clientes Transient, mientras que el resto de tipologías muestran un comportamiento 
+            relativamente estable. Por el contrario, en los hoteles de ciudad, los clientes Contract presentan una correlación 
+            negativa, con menores ratios de cancelación a medida que aumenta la duración de la estancia, manteniéndose el resto 
+            de perfiles prácticamente planos.
+
+            Finalmente, el análisis estacional revela <strong>picos de cancelación en abril y durante el verano</strong>, cuya 
+            intensidad y distribución dependen tanto del tipo de hotel como del perfil del cliente. 
+            En conjunto, estos resultados 
+            evidencian que la cancelación de reservas responde a la interacción entre el momento de la reserva, la duración de la estancia, 
+            el tipo de cliente y el contexto del hotel, y <strong>no puede explicarse a partir de una única variable aislada</strong>.
+        </p>
+    </div>
+</section>
+
+<section id="cancelaciones-previas">
+
+    <h2> 5. ¿Influyen las cancelaciones previas?</h2>
+
+    <p> Por último se ha creado un gráfico de tipo "Sankey" para observar la magnitud de cancelaciones según el tipo de cliente y si
+        ha tenido o no cancelaciones previas.
+    </p>
+
+    <div class="flourish-embed flourish-sankey" data-src="visualisation/26944743">
+        <script src="https://public.flourish.studio/resources/embed.js">
+
+        </script>
+        <noscript>
+            <img src="https://public.flourish.studio/visualisation/26944743/thumbnail" width="100%" alt="sankey visualization" />
+        </noscript>
+    </div>
+
+    <div class="conclusion">
+        <h2>Conclusión</h2>
+        <p>El diagrama Sankey refuerza los patrones observados en los análisis anteriores, mostrando que el mayor volumen de cancelaciones 
+            se concentra en clientes de tipo Transient, especialmente en los hoteles tipo ciudad. Además, el gráfico pone de manifiesto 
+            la importancia del historial del cliente, ya que la mayoría de las reservas realizadas por clientes con cancelaciones previas 
+            terminan nuevamente en cancelación. Este resultado sugiere que el comportamiento pasado es un fuerte indicador del riesgo de 
+            cancelación, independientemente del tipo de hotel.
+        </p>
+    </div>
+</section>
+
+<section id="conclusiones">
+<h2> 6. Conclusiones finales</h2>
+
+  <p>
+    El análisis conjunto de las visualizaciones permite identificar un 
+    <strong>perfil de reserva con mayor riesgo de cancelación</strong>, donde el 
+    comportamiento no depende de una única variable, sino de la combinación de varios factores.
+  </p>
+
+  <p>
+    En primer lugar, las <strong>reservas sin bebés</strong> muestran, de forma consistente,
+    <strong>ratios de cancelación más elevados</strong> que aquellas que incluyen bebés,
+    especialmente en clientes de tipo <strong>Transient</strong>. Este resultado sugiere
+    un mayor compromiso en los viajes familiares frente a reservas más flexibles o impulsivas.
+  </p>
+
+  <p>
+    El riesgo de cancelación aumenta notablemente cuando el cliente:
+  </p>
+
+  <ul>
+    <li>
+      Reserva con un <strong>lead time elevado</strong>, lo que introduce mayor incertidumbre
+      y probabilidad de cambio de planes.
+    </li>
+    <li>
+      Pertenece al segmento <strong>Transient</strong>, especialmente en 
+      <strong>hoteles tipo resort</strong>.
+    </li>
+    <li>
+      Presenta <strong>estancias largas</strong>, donde se observa una correlación positiva
+      con la cancelación en resorts.
+    </li>
+    <li>
+      Tiene <strong>historial previo de cancelaciones</strong>, factor que se muestra como
+      uno de los indicadores más determinantes del comportamiento futuro.
+    </li>
+  </ul>
+
+  <p>
+    Además, se detectan <strong>patrones estacionales claros</strong>, con picos de cancelación
+    en <strong>abril y los meses de verano</strong>, especialmente en clientes transient
+    en hoteles resort y en clientes contract en hoteles de ciudad.
+  </p>
+
+  <p>
+    En conjunto, los resultados evidencian que la cancelación es un fenómeno 
+    <strong>multifactorial</strong>: un cliente sin bebés, con alta antelación de reserva,
+    estancia prolongada, historial de cancelaciones y perteneciente al segmento transient
+    presenta un <strong>riesgo significativamente mayor de cancelar</strong>.
+    Esta visión integrada refuerza el valor de combinar análisis exploratorio,
+    visualización interactiva y segmentación para una mejor toma de decisiones en el segmento hotelero.
+  </p>
+</section>
+
+</body>
+</html>
